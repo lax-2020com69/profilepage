@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b19"><title>LaxDev | Laxman</title>
+<style>
+:root{--bg:#070b1a;--panel:#10172e;--panel2:#121b36;--text:#f5f6ff;--muted:#b2bad5;--line:rgba(117,139,255,.25);--purple:#9a42ff;--blue:#278cff;--cyan:#16c9f5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 79% 12%,rgba(48,34,180,.22),transparent 34%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.5}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.topbar{height:75px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:0 2.2%;background:rgba(8,12,29,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{font-size:1.65rem;font-weight:850;letter-spacing:-1px;white-space:nowrap}.brand b{color:#a342ff}.brand .mark{color:#a342ff;font-size:1.9rem;margin-right:8px}
+.nav{display:flex;align-items:center;justify-content:center;gap:clamp(15px,3vw,48px);flex:1}.nav a{font-size:.94rem;color:#e0e5ff;white-space:nowrap;padding:25px 2px 21px;border-bottom:4px solid transparent}.nav a:hover,.nav a.active{color:#fff;border-color:#963cff}.nav a.active{ text-shadow:0 0 16px #a34aff}
+.theme-btn,.menu-btn{border:1px solid var(--line);border-radius:30px;background:#101831;color:#fff;padding:8px 13px}.menu-btn{display:none}
+.layout{max-width:1600px;margin:auto;display:grid;grid-template-columns:329px minmax(0,1fr);min-height:calc(100vh - 75px)}
+.sidebar{padding:30px 40px 24px;text-align:center;border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(12,18,39,.95),rgba(8,13,29,.97))}
+.avatar{width:220px;height:220px;margin:0 auto 14px;padding:4px;border-radius:50%;background:linear-gradient(135deg,#d16aff,#3e8dff);box-shadow:0 0 28px rgba(119,65,255,.55)}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #10162c}.sidebar h2{font-size:1.75rem;margin:8px 0 2px;white-space:nowrap}.verified{color:#3b9dff;font-size:1rem}.role{color:#c18aff;font-size:1.08rem;font-weight:750;margin:4px 0 22px}.side-info{text-align:left;border-top:1px solid var(--line);padding-top:17px;margin-top:20px}.side-info p{display:flex;gap:13px;align-items:center;color:#e4e8fb;font-size:1rem;margin:14px 0}.side-info .sym{width:19px;color:#b9c7ff;font-size:1.1rem;text-align:center}.available{color:#21df8a}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 19px;border-radius:30px;font-weight:750;border:1px solid transparent;transition:.2s}.btn-primary{background:linear-gradient(100deg,#7135f4,#9d00f5);color:white;box-shadow:0 0 20px rgba(137,47,255,.28)}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(137,47,255,.5)}.sidebar .btn{width:100%;margin:16px 0 22px}.social-title{font-weight:750;font-size:1.05rem}.socials{display:flex;justify-content:center;gap:15px;margin-top:14px}.socials a{width:44px;height:44px;border:1px solid rgba(125,77,255,.35);background:#111a3a;border-radius:11px;display:grid;place-items:center;color:#e5dcff;font-weight:850;font-size:1rem;box-shadow:0 5px 15px rgba(0,0,0,.2)}.quote{margin-top:31px;padding:17px 13px;border:1px solid rgba(155,77,255,.55);border-radius:14px;color:#e0d5ff;font-style:italic;background:linear-gradient(135deg,rgba(100,44,190,.18),rgba(20,36,80,.2));font-size:.94rem}.quote strong{display:block;font-size:2rem;color:#a95cff;line-height:.8;text-align:left}
+.main{padding:27px 26px 20px;min-width:0}.hero{min-height:260px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:12px;padding:0 14px 20px}.hello{font-size:1.35rem;font-weight:700}.hero h1{font-size:clamp(2.7rem,4vw,3.8rem);line-height:1.05;letter-spacing:-1.8px;margin:6px 0}.gradient{background:linear-gradient(90deg,#a33cff,#563bff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero h3{font-size:1.45rem;color:#c4c9ee;margin:8px 0}.hero p{font-size:1.03rem;color:#e0e5fb;max-width:620px;margin:8px 0}.hero-art{height:220px;position:relative;display:grid;place-items:center;overflow:hidden}.orbit{width:320px;height:140px;border:2px solid rgba(52,115,255,.65);border-radius:50%;transform:rotate(-9deg);display:grid;place-items:center;box-shadow:0 0 35px rgba(39,117,255,.23),inset 0 0 25px rgba(155,77,255,.16)}.laptop{font-size:6rem;filter:drop-shadow(0 0 20px #236cff);transform:rotate(-8deg)}.slogan{position:absolute;right:0;top:22px;color:#d6c4ff;font-family:cursive;font-size:1.8rem;font-style:italic;transform:rotate(-8deg);text-align:center}.slogan small{display:block;color:#b36bff;font-size:1.4rem}.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.chip{font-size:.83rem;padding:6px 13px;border-radius:30px;border:1px solid rgba(94,123,224,.3);background:rgba(19,35,68,.9);color:#e0e8ff}.chip.purple{color:#d7a9ff;border-color:rgba(155,77,255,.55)}.chip.green{color:#8bf0a6}.chip.cyan{color:#5ce4ff}.chip.orange{color:#ffb66d}
+.content-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:13px}.stack{display:grid;gap:13px;align-content:start}.card{background:linear-gradient(145deg,rgba(18,27,54,.97),rgba(12,19,40,.98));border:1px solid var(--line);border-radius:16px;padding:17px 20px;box-shadow:0 12px 28px rgba(0,0,0,.16);transition:.22s}.card:hover{border-color:rgba(155,77,255,.55);transform:translateY(-2px)}.card h2{font-size:1.18rem;margin:0 0 12px;display:flex;align-items:center;gap:12px}.ico{font-size:1.35rem}.about-content{display:grid;grid-template-columns:1fr auto;gap:17px;align-items:center}.about-content p,.card p{color:#e0e5f7;font-size:.91rem;margin:0}.traits{border-left:1px solid #b5a3f0;padding-left:22px;white-space:nowrap;color:#f0f1ff;font-size:.9rem}.traits div{margin:5px 0}.traits span{color:#b48aff;margin-right:9px}.skill-list{display:flex;gap:8px;flex-wrap:wrap}.skill{padding:6px 10px;border-radius:18px;background:#172448;border:1px solid rgba(86,127,220,.25);font-size:.81rem;color:#f1f3ff}.timeline{position:relative;padding-left:24px}.timeline:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(#a63dff,#346dff)}.event{position:relative;margin:0 0 11px}.event:last-child{margin-bottom:0}.event:before{content:"";position:absolute;left:-24px;top:6px;width:13px;height:13px;border-radius:50%;background:#a43bff;box-shadow:0 0 10px #a43bff}.event h3{font-size:.96rem;margin:0}.event small{color:#bd7cff;font-weight:700}.event p{font-size:.83rem;margin-top:2px}.date{float:right;color:#c4cce6;font-size:.8rem}.education-row{display:flex;gap:15px;align-items:center}.edu-icon{width:72px;height:72px;flex:none;border-radius:50%;background:linear-gradient(135deg,#173d83,#111a49);border:1px solid #3d6fdd;display:grid;place-items:center;font-size:2rem}.education-row h3{font-size:.95rem;margin:0}.education-row p{font-size:.83rem;margin-top:4px}.projects{margin-top:13px}.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.project{display:grid;grid-template-columns:135px 1fr;gap:12px;padding:5px 8px;border-right:1px solid var(--line);min-width:0}.project:last-child{border:0}.project-art{height:105px;border-radius:10px;background:linear-gradient(135deg,#172c59,#25194e);display:grid;place-items:center;font-size:2.8rem;border:1px solid rgba(75,122,255,.35)}.project h3{font-size:.91rem;margin:0 0 4px}.project p{font-size:.79rem;line-height:1.4}.project .chips{gap:5px;margin:6px 0}.project .chip{font-size:.67rem;padding:3px 7px}.project a{font-size:.77rem;color:#c28cff;font-weight:750}.contact{display:none}.footer{border-top:1px solid var(--line);text-align:center;padding:13px;color:#d5dcf4;font-size:.8rem;background:rgba(10,14,31,.75)}.reveal{opacity:0;transform:translateY(12px);transition:.6s}.reveal.show{opacity:1;transform:none}
+.light{--bg:#f0f2fb;--text:#17203a;--line:rgba(63,74,130,.2);background:var(--bg);color:var(--text)}.light .topbar,.light .footer{background:#f8f9ff}.light .sidebar{background:#e9ecf9}.light .card{background:#fff}.light .nav a,.light .side-info p,.light .hero p,.light .about-content p,.light .card p{color:#34405e}.light .hero h3{color:#475474}.light .skill,.light .chip{background:#edf0ff;color:#26365c}
+@media(max-width:1120px){.layout{grid-template-columns:270px 1fr}.sidebar{padding:27px 25px}.avatar{width:185px;height:185px}.content-grid{grid-template-columns:1fr}.project{grid-template-columns:110px 1fr}.project-art{height:95px}}
+@media(max-width:760px){.topbar{height:66px;padding:0 4%;justify-content:space-between}.menu-btn{display:block}.nav{display:none;position:absolute;top:66px;left:0;right:0;padding:10px 5%;background:#0e1530;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:13px}.nav.open{display:flex}.nav a{padding:8px 0;border-bottom-width:2px}.layout{display:block}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:25px 25px}.sidebar .side-info{max-width:330px;margin:18px auto}.sidebar .btn{max-width:310px}.quote{max-width:330px;margin:22px auto 0}.main{padding:20px 14px}.hero{grid-template-columns:1fr;padding:8px 4px 20px}.hero h1{font-size:2.8rem}.hero-art{height:145px}.orbit{width:220px;height:105px}.laptop{font-size:4rem}.slogan{font-size:1.3rem}.content-grid{grid-template-columns:1fr}.about-content{grid-template-columns:1fr}.traits{border-left:0;border-top:1px solid var(--line);padding:10px 0 0;display:grid;grid-template-columns:1fr 1fr}.project-grid{grid-template-columns:1fr}.project{border-right:0;border-bottom:1px solid var(--line);padding:10px 0;grid-template-columns:115px 1fr}.project:last-child{border-bottom:0}.date{float:none;display:block}.card{padding:16px}.brand{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* =====================================
+   MOBILE RESPONSIVE BOTTOM TAB NAV
+===================================== */
+
+@media (max-width: 760px) {
+
+  body {
+    padding-bottom: 75px;
+  }
+
+  /* Top navigation */
+  .topbar {
+    height: 65px;
+    padding: 0 18px;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    font-size: 1.35rem;
+  }
+
+  .menu-btn {
+    display: none;
+  }
+
+  /* Fixed bottom navigation */
+  .nav {
+    display: flex !important;
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 68px;
+    z-index: 1000;
+
+    justify-content: space-around;
+    align-items: center;
+    gap: 0;
+
+    padding: 5px 4px env(safe-area-inset-bottom);
+
+    background: rgba(8, 12, 29, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border-top: 1px solid rgba(154, 66, 255, 0.4);
+    border-bottom: none;
+    box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Individual tabs */
+  .nav a {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px 2px;
+    margin: 0;
+
+    font-size: 0.68rem;
+    font-weight: 650;
+    text-align: center;
+    white-space: nowrap;
+
+    border: none;
+    border-top: 3px solid transparent;
+
+    color: #9da9ca;
+    transition: all 0.25s ease;
+  }
+
+  .nav a:hover,
+  .nav a.active {
+    color: #c58aff;
+    border-color: transparent;
+    border-top-color: #a342ff;
+    text-shadow: 0 0 12px #a342ff;
+  }
+
+  /* Main content */
+  .layout {
+    display: block;
+    min-height: auto;
+  }
+
+  .sidebar {
+    padding: 25px 20px;
+    border-right: none;
+  }
+
+  .main {
+    padding: 20px 14px;
+    width: 100%;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project {
+    grid-template-columns: 100px minmax(0, 1fr);
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project-art {
+    height: 90px;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+
+  .traits {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    padding: 12px 0 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+
+  .footer {
+    padding: 15px 10px;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 380px) {
+
+  .nav a {
+    font-size: 0.59rem;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .brand {
+    font-size: 1.15rem;
+  }
+
+  .theme-btn {
+    padding: 7px 9px;
+  }
+
+  .hero h1 {
+    font-size: 2.3rem;
+  }
+
+  .project {
+    grid-template-columns: 85px minmax(0, 1fr);
+  }
+}
+
+/* Light theme mobile navigation */
+.light .nav {
+  background: rgba(248, 249, 255, 0.97);
+  border-top-color: rgba(120, 75, 220, 0.3);
+}
+
+.light .nav a {
+  color: #59647e;
+}
+
+.light .nav a.active {
+  color: #7835d5;
+}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="#home"><span class="mark">&lt;/&gt;</span> Lax<b>Dev</b></a><button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button><nav class="nav" id="nav"><a href="#home" class="active">⌂ &nbsp;Home</a><a href="#profile">♟ &nbsp;Profile</a><a href="#projects">▣ &nbsp;Projects</a><a href="#skills">◆ &nbsp;Skills</a><a href="#resume">▤ &nbsp;Resume</a><a href="#contact">✉ &nbsp;Contact</a></nav><button class="theme-btn" id="themeBtn">☀ &nbsp;☾</button></header>
+<div class="layout">
+<aside class="sidebar" id="profile">
+<div class="avatar"><img src="./profile.jpg" alt="Profile portrait"></div>
+<h2>Laxman<span class="verified">✿</span></h2><p class="role">Full Stack Developer &amp;<br> AI/ML Engineer</p>
+<div class="side-info"><p><span class="sym">✉</span> laxmanlax6400@gmail.com</p><p><span class="sym">☎</span> +94 77 877 7551</p><p><span class="sym">⌖</span> Colombo, Sri Lanka</p><p><span class="dot available">●</span> Available for work</p></div>
+<a class="btn btn-primary" id="resume" href="./laxman-resume.pdf">⇩ &nbsp;Download Resume</a>
+<div class="social-title">Follow Me</div><div class="socials"><a href="https://github.com/lax-2020com69" target="_blank" rel="noreferrer">GH</a><a href="https://www.linkedin.com/in/laxman6400/" target="_blank" rel="noreferrer">in</a><a href="https://lax-2020com69.github.io/laxportfolio/" target="_blank" rel="noreferrer">🌐</a></div>
+<div class="quote"><strong>“</strong>“Code. Build. Innovate.<br>Together for a better tomorrow.”</div>
+</aside>
+<main class="main" id="home">
+<section class="hero"><div><div class="hello">Hello, I'm 👋</div><h1>Laxman</h1><h3>Full Stack Developer &amp; AI/ML Engineer</h3><p>Passionate developer with expertise in modern web technologies, AI/ML solutions and building scalable applications.</p><div class="chips"><span class="chip purple">⌘ &nbsp;Full Stack</span><span class="chip green">✿ &nbsp;AI/ML</span><span class="chip cyan">🚀 &nbsp;React</span><span class="chip orange">☕ &nbsp;Java</span><span class="chip green">🐍 &nbsp;Python</span></div></div><div class="hero-art"><div class="orbit"><div class="laptop">💻</div></div><div class="slogan">Dream Big<small>Code Bigger</small></div></div></section>
+<div class="content-grid">
+<div class="stack">
+<section class="card reveal" id="about"><h2><span class="ico">👤</span> About Me</h2><div class="about-content"><p>I am a dedicated Full Stack Developer and AI/ML Engineer with a strong passion for creating innovative web applications and intelligent solutions. I love learning new technologies, solving complex problems and turning ideas into reality.</p><div class="traits"><div><span>✔</span>Problem Solver</div><div><span>✔</span>Quick Learner</div><div><span>✔</span>Team Player</div><div><span>✔</span>Innovator</div></div></div></section>
+<section class="card reveal" id="experience"><h2><span class="ico">💼</span> Work Experience</h2><div class="timeline"><div class="event"></div><div class="event"><span class="date">▦ &nbsp;2025 – 2026</span><h3>Software Engineer</h3><small>SGIC</small><p>Built full-stack applications using React and Spring Boot.</p></div></div></section>
+</div>
+<div class="stack">
+<section class="card reveal" id="skills"><h2><span class="ico">⚙️</span> Technical Skills</h2><div class="skill-list"><span class="skill">⚛ React</span><span class="skill">TS TypeScript</span><span class="skill">JS JavaScript</span><span class="skill">☕ Java</span><span class="skill">🍃 Spring Boot</span><span class="skill">🐍 Python</span><span class="skill">▤ MySQL</span><span class="skill">⬆ TensorFlow</span><span class="skill">📊 Machine Learning</span><span class="skill">◆ Git</span></div></section>
+<section class="card reveal"><h2><span class="ico">🎓</span> Education</h2><div class="education-row"><div class="edu-icon">🏛</div><div><h3>B.Sc. in Computer Science <span class="date">▦ 2022 – present</span></h3><small style="color:#bd7cff;font-weight:700">Trincomale Campus ,Eastern University</small><p>Specialized in Software Engineering &amp; AI</p></div></div></section>
+</div></div>
+<section class="card projects reveal" id="projects"><h2><span class="ico">🚀</span> Featured Projects</h2><div class="project-grid">
+<article class="project"><div class="project-art">☑</div><div><h3>Task Manager Pro</h3><p>A modern task management app with Kanban board.</p><div class="chips"><span class="chip">React</span><span class="chip green">Spring Boot</span><span class="chip cyan">MySQL</span></div></div></article>
+<article class="project"><div class="project-art">♻</div><div><h3>UWMAG Waste Classifier</h3><p>AI-powered waste classification using CNN &amp; Gemini API.</p><div class="chips"><span class="chip cyan">React</span><span class="chip orange">Python</span><span class="chip">TensorFlow</span></div></div></article>
+<article class="project"><div class="project-art">🏨</div><div><h3>Hotel Management System</h3><p>Complete hotel booking &amp; management solution.</p><div class="chips"><span class="chip cyan">React</span><span class="chip orange">Java</span><span class="chip">MySQL</span></div></div></article>
+</div></section>
+<section class="card contact reveal" id="contact"><h2>✉ Contact</h2><p>Let's build something great together.</p><a class="btn btn-primary" href="mailto:laxman@example.com">Send Email</a></section>
+</main></div>
+<footer class="footer">© <span id="year"></span> Laxman. All rights reserved. &nbsp; | &nbsp; Built with ♥ using React &amp; TypeScript</footer>
+<script>
+const body=document.body,theme=document.getElementById('themeBtn'),menu=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+theme.addEventListener('click',()=>{body.classList.toggle('light');theme.textContent=body.classList.contains('light')?'☾ Dark':'☀  ☾'});
+menu.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const sections=[...document.querySelectorAll('main section[id]')],links=[...nav.querySelectorAll('a')];
+window.addEventListener('scroll',()=>{let current='home';sections.forEach(s=>{if(scrollY>=s.offsetTop-130)current=s.id});links.forEach(a=>a.classList.toggle('active',a.hash==='#'+current))},{passive:true});
+</script></body></html>
